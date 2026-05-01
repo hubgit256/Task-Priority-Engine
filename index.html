@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Task Scheduler — organize, prioritize, and never miss a deadline." />
+  <title>Task Scheduler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- LEFT PANEL — Input Form -->
+    <aside class="panel panel--form">
+      <header class="panel__header">
+        <div class="logo">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M6 10L9 13L14 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1>Task Scheduler</h1>
+      </header>
+
+      <p class="panel__desc">Add a new task below. They'll be sorted by deadline and priority automatically.</p>
+
+      <div class="input-group">
+        <div class="field">
+          <label for="taskName">Task name</label>
+          <input type="text" id="taskName" placeholder="Task name" />
+        </div>
+
+        <div class="field">
+          <label for="deadline">Deadline</label>
+          <input type="date" id="deadline" />
+        </div>
+
+        <div class="field">
+          <label for="priority">Priority</label>
+          <select id="priority">
+            <option value="1">Low Priority</option>
+            <option value="2">Medium Priority</option>
+            <option value="3">High Priority</option>
+          </select>
+        </div>
+
+        <button id="add-task-btn">Add Task</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL — Task List -->
+    <main class="panel panel--list">
+      <h2>Your Tasks</h2>
+      <div class="task-list" id="taskList">
+        <div class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="10" width="28" height="20" rx="3" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+            <path d="M6 16H34" stroke="currentColor" stroke-width="1.5" opacity="0.3"/>
+            <path d="M16 26L20 22L24 26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+            <line x1="20" y1="22" x2="20" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+          </svg>
+          <p>No tasks yet</p>
+          <span>Add a task to get started</span>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
